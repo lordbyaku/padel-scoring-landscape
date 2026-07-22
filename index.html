@@ -893,7 +893,6 @@ TIM B</textarea
           </svg>
           <span>Export Excel</span>
         </button>
-      <button class="ctrl-btn" id="fsBtn">⛶ Fullscreen</button>
       </div>
     </div>
 
@@ -1378,24 +1377,6 @@ TIM B</textarea
               .replace(/\s+/g, "_") + ".xlsx";
           XLSX.writeFile(wb, fname);
         }
-
-        const fsBtn = document.getElementById("fsBtn");
-
-fsBtn.addEventListener("click", () => {
-  if (!document.fullscreenElement) {
-    // Masuk ke mode fullscreen
-    document.documentElement.requestFullscreen().catch(err => {
-      console.log(`Error saat mencoba fullscreen: ${err.message}`);
-    });
-    fsBtn.textContent = "Keluar Fullscreen";
-  } else {
-    // Keluar dari mode fullscreen
-    if (document.exitFullscreen) {
-      document.exitFullscreen();
-      fsBtn.textContent = "⛶ Fullscreen";
-    }
-  }
-});
 
         // --- FIX: Mencegah infinite loop strip (-). Gunakan deteksi spesifik tombol Enter ---
         function handleEnter(e) {
