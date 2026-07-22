@@ -347,6 +347,7 @@
       .points-cell {
         font-family: "Anton", sans-serif;
         font-size: clamp(84px, 17vw, 72px);
+        line-height: 1;         /* <-- TAMBAHKAN BARIS INI UNTUK MERAPATKAN KOTAK */
         color: #fff;
         min-width: auto;
         text-align: center;
@@ -600,7 +601,7 @@
 
       @media (max-width: 380px) {
         .points-cell {
-          padding: 6px 4px;
+          padding: 3px 2px;
         }
         .name-input {
           font-size: 13px;
@@ -674,12 +675,11 @@
         /* ----- PERUBAHAN UTAMA: FONT POIN & SET DIBESARKAN ----- */
         .points-cell {
           font-size: clamp(
-            20px,
-            8vw,
-            60px
+            10px,
+            6vw,
+            50px
           ); /* Angka poin diperbesar drastis */
-          padding: 2px 3px;
-          border-radius: 4px;
+          border-radius: 1px;
         }
         .set-cell,
         .tb-cell {
@@ -709,9 +709,27 @@
           font-size: 7.5px;
         }
         .leaves {
-          font-size: 10px;
-          margin-top: 2px;
-        }
+        display: flex;
+        gap: 4px;
+        margin-top: 4px;
+        font-size: 12px;
+      }
+      
+      /* --- Memindahkan lingkaran Tim A ke pojok kanan --- */
+      .team-col.team-a .leaves {
+        justify-content: flex-end;
+        padding-right: 4px;
+      }
+      
+      /* --- Memindahkan lingkaran Tim B ke pojok kiri --- */
+      .team-col.team-b .leaves {
+        justify-content: flex-start;
+        padding-left: 4px;
+      }
+
+      .leaf-empty {
+        color: rgba(255, 255, 255, 0.28);
+      }
 
         .controls {
           margin-bottom: 8px;
