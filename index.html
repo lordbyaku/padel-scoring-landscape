@@ -641,7 +641,7 @@
           padding: 6px 4px;
         }
         .name-input {
-          font-size: 13px;
+          font-size: 35px;
         }
         .team-stats {
           gap: 10px;
@@ -705,7 +705,7 @@
           gap: 3px;
         }
         .name-input {
-          font-size: 10px;
+          font-size: 25px;
           padding: 1px 2px;
         }
 
@@ -1483,13 +1483,15 @@ TIM B</textarea
         });
         els.exportBtn.addEventListener("click", exportToExcel);
 
-        document.getElementById("fullscreenBtn").addEventListener("click", function () {
-          if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen().catch(() => {});
-          } else {
-            document.exitFullscreen();
-          }
-        });
+        document
+          .getElementById("fullscreenBtn")
+          .addEventListener("click", function () {
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+              document.exitFullscreen();
+            }
+          });
 
         // --- FIX: Deteksi perubahan layar (potrait/landscape) agar teks dikalkulasi ulang dan tidak kepotong ---
         window.addEventListener("resize", function () {
@@ -1503,15 +1505,19 @@ TIM B</textarea
         render();
       })();
     </script>
-<script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js')
-            .then(registration => {
-              console.log('ServiceWorker berhasil didaftarkan dengan scope: ', registration.scope);
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./sw.js")
+            .then((registration) => {
+              console.log(
+                "ServiceWorker berhasil didaftarkan dengan scope: ",
+                registration.scope,
+              );
             })
-            .catch(err => {
-              console.log('Pendaftaran ServiceWorker gagal: ', err);
+            .catch((err) => {
+              console.log("Pendaftaran ServiceWorker gagal: ", err);
             });
         });
       }
