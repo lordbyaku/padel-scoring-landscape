@@ -344,11 +344,10 @@
           0 4px 16px rgba(0, 0, 0, 0.4);
       }
 
-      .points-cell {
-        font-family: "Russo One", sans-serif;
-        font-size: clamp(72px, 16vw, 96px);
-        line-height: 1;
-        letter-spacing: 1px;
+     .points-cell {
+        font-family: "Anton", sans-serif;
+        font-size: clamp(84px, 17vw, 72px);
+        line-height: 1;         /* <-- TAMBAHKAN BARIS INI UNTUK MERAPATKAN KOTAK */
         color: #fff;
         min-width: auto;
         text-align: center;
@@ -638,7 +637,7 @@
 
       @media (max-width: 380px) {
         .points-cell {
-          padding: 6px 4px;
+          padding: 3px 2px;
         }
         .name-input {
           font-size: 35px;
@@ -710,10 +709,12 @@
         }
 
         .points-cell {
-          font-size: clamp(42px, 14vw, 84px);
-          line-height: 1;
-          padding: 4px 6px;
-          border-radius: 8px;
+          font-size: clamp(
+            10px,
+            6vw,
+            50px
+          ); /* Angka poin diperbesar drastis */
+          border-radius: 1px;
         }
         .set-cell,
         .tb-cell {
@@ -739,9 +740,27 @@
           font-size: 9.5px;
         }
         .leaves {
-          font-size: 9px;
-          margin-top: 1px;
-        }
+        display: flex;
+        gap: 4px;
+        margin-top: 4px;
+        font-size: 12px;
+      }
+      
+      /* --- Memindahkan lingkaran Tim A ke pojok kanan --- */
+      .team-col.team-a .leaves {
+        justify-content: flex-end;
+        padding-right: 4px;
+      }
+      
+      /* --- Memindahkan lingkaran Tim B ke pojok kiri --- */
+      .team-col.team-b .leaves {
+        justify-content: flex-start;
+        padding-left: 4px;
+      }
+
+      .leaf-empty {
+        color: rgba(255, 255, 255, 0.28);
+      }
 
         .controls {
           margin-bottom: 4px;
@@ -917,23 +936,7 @@ TIM B</textarea
           </svg>
           <span>Export Excel</span>
         </button>
-
-        <button class="fullscreen-btn" id="fullscreenBtn" title="Fullscreen">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M4 4h5M4 4v5M20 4h-5M20 4v5M4 20h5M4 20v-5M20 20h-5M20 20v-5"
-              stroke="#fff"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span>Fullscreen</span>
-        </button>
+        <button class="ctrl-btn" id="fsBtn">⛶ Fullscreen</button>
       </div>
     </div>
 
@@ -1418,6 +1421,24 @@ TIM B</textarea
               .replace(/\s+/g, "_") + ".xlsx";
           XLSX.writeFile(wb, fname);
         }
+
+const fsBtn = document.getElementById("fsBtn");
+
+fsBtn.addEventListener("click", () => {
+  if (!document.fullscreenElement) {
+    // Masuk ke mode fullscreen
+    document.documentElement.requestFullscreen().catch(err => {
+      console.log(`Error saat mencoba fullscreen: ${err.message}`);
+    });
+    fsBtn.textContent = "✖ Keluar Fullscreen";
+  } else {
+    // Keluar dari mode fullscreen
+    if (document.exitFullscreen) {
+      document.exitFullscreen();
+      fsBtn.textContent = "⛶ Fullscreen";
+    }
+  }
+});
 
         // --- FIX: Mencegah infinite loop strip (-). Gunakan deteksi spesifik tombol Enter ---
         function handleEnter(e) {
