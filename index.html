@@ -59,7 +59,7 @@
           ),
           linear-gradient(160deg, #5ec3f5 0%, #2e9be6 42%, #1b5fc4 100%);
         background-attachment: fixed;
-        padding: 22px 14px 100px;
+        padding: 21px 14px 100px;
         position: relative;
         overflow-x: hidden;
       }
@@ -698,7 +698,7 @@
           padding: 2px 4px;
         }
         .team-col {
-          padding: 4px 4px;
+          padding: 3px 4px;
           gap: 3px;
         }
         .team-stats {
@@ -1483,13 +1483,15 @@ TIM B</textarea
         });
         els.exportBtn.addEventListener("click", exportToExcel);
 
-        document.getElementById("fullscreenBtn").addEventListener("click", function () {
-          if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen().catch(() => {});
-          } else {
-            document.exitFullscreen();
-          }
-        });
+        document
+          .getElementById("fullscreenBtn")
+          .addEventListener("click", function () {
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+              document.exitFullscreen();
+            }
+          });
 
         // --- FIX: Deteksi perubahan layar (potrait/landscape) agar teks dikalkulasi ulang dan tidak kepotong ---
         window.addEventListener("resize", function () {
@@ -1503,15 +1505,19 @@ TIM B</textarea
         render();
       })();
     </script>
-<script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js')
-            .then(registration => {
-              console.log('ServiceWorker berhasil didaftarkan dengan scope: ', registration.scope);
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./sw.js")
+            .then((registration) => {
+              console.log(
+                "ServiceWorker berhasil didaftarkan dengan scope: ",
+                registration.scope,
+              );
             })
-            .catch(err => {
-              console.log('Pendaftaran ServiceWorker gagal: ', err);
+            .catch((err) => {
+              console.log("Pendaftaran ServiceWorker gagal: ", err);
             });
         });
       }
